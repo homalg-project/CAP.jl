@@ -8,7 +8,7 @@ authors = [
 ]
 
 # Transpiled from GAP's CAP v2026.11-01
-version = "0.8.22"
+version = "0.8.23"
 
 # Current dependencies of GAP's CAP v2026.11-01
 # NeededOtherPackages:
