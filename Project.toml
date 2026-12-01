@@ -8,7 +8,7 @@ authors = [
 ]
 
 # Transpiled from GAP's CAP v2026.11-01
-version = "0.8.23"
+version = "0.8.24"
 
 # Current dependencies of GAP's CAP v2026.11-01
 # NeededOtherPackages:
@@ -30,8 +30,8 @@ CAPJSONExtension = ["JSON3"]
 
 [compat]
 julia = "1.11, 1.12"
-AbstractAlgebra = "0.43, 0.44, 0.45, 0.46, 0.47, 0.48, 0.49, 0.50, 0.51"
-Nemo = "0.48, 0.49, 0.50, 0.51, 0.52, 0.53, 0.54, 0.55, 0.56, 0.57"
+AbstractAlgebra = "0.43, 0.44, 0.45, 0.46, 0.47, 0.48, 0.49, 0.50, 0.51, 0.52"
+Nemo = "0.48, 0.49, 0.50, 0.51, 0.52, 0.53, 0.54, 0.55, 0.56, 0.57, 0.58"
 Base64 = "1.11"
 JSON3 = "1.14"
 
