@@ -2,8 +2,6 @@
 ```jldoctest DummyCategory.g
 julia> using CAP
 
-julia> # extracted from examples/DummyCategory.g
-
 julia> true
 true
 

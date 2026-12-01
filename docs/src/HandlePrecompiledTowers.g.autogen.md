@@ -2,8 +2,6 @@
 ```jldoctest HandlePrecompiledTowers.g
 julia> using CAP
 
-julia> # extracted from examples/HandlePrecompiledTowers.g
-
 julia> true
 true
 

@@ -2,8 +2,6 @@
 ```jldoctest FiniteSkeletalDiscreteCategory.g
 julia> using CAP
 
-julia> # extracted from examples/FiniteSkeletalDiscreteCategory.g
-
 julia> true
 true
 

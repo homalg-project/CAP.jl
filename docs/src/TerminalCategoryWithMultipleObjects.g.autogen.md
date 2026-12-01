@@ -2,8 +2,6 @@
 ```jldoctest TerminalCategoryWithMultipleObjects.g
 julia> using CAP
 
-julia> # extracted from examples/TerminalCategoryWithMultipleObjects.g
-
 julia> true
 true
 
