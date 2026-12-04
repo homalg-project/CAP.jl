@@ -48,7 +48,7 @@
 
 #! @Description
 #! The argument is a morphism $\alpha$.
-#! The output is its identity $2$-cell $\mathrm[id]_[\alpha]: \alpha \rightarrow \alpha$.
+#! The output is its identity $2$-cell $\mathrm{id}_{\alpha}: \alpha \rightarrow \alpha$.
 #! @Returns a $2$-cell
 #! @Arguments alpha
 @DeclareAttribute( "IdentityTwoCell",

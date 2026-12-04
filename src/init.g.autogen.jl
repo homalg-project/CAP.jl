@@ -42,6 +42,8 @@ include( "gap/ToolsForCategories.gi.autogen.jl" );
 ## the CAP library
 
 ## pre-defined CAP operations
+include( "gap/CategoryOperations.gd.autogen.jl" );
+
 include( "gap/CategoryObjectsOperations.gd.autogen.jl" );
 
 include( "gap/CategoryMorphismsOperations.gd.autogen.jl" );

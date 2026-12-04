@@ -36,7 +36,7 @@
 #! @Description
 #! The arguments are two isomorphic objects $a$ and $b$.
 #! The output is an isomorphism $a \to b$.
-#! @Returns an isomorphism in $\mathrm[Hom](a,b)$
+#! @Returns an isomorphism in $\mathrm{Hom}(a,b)$
 #! @Arguments a,b
 @DeclareOperation( "SomeIsomorphismBetweenObjects",
                   [ IsCapCategoryObject, IsCapCategoryObject ] );
@@ -75,8 +75,8 @@
                  IsCapCategoryObject );
 
 #! @Description
-#! The argument is an object $a$ of a category $\mathbf[C]$.
-#! The output is <C>true</C> if $a$ is isomorphic to the terminal object of $\mathbf[C]$, 
+#! The argument is an object $a$ of a category $\mathbf{C}$.
+#! The output is <C>true</C> if $a$ is isomorphic to the terminal object of $\mathbf{C}$, 
 #! otherwise the output is <C>false</C>.
 #! @Returns a boolean
 #! @Arguments a
@@ -84,8 +84,8 @@
                  IsCapCategoryObject );
 
 #! @Description
-#! The argument is an object $a$ of a category $\mathbf[C]$.
-#! The output is <C>true</C> if $a$ is isomorphic to the initial object of $\mathbf[C]$, 
+#! The argument is an object $a$ of a category $\mathbf{C}$.
+#! The output is <C>true</C> if $a$ is isomorphic to the initial object of $\mathbf{C}$, 
 #! otherwise the output is <C>false</C>.
 #! @Returns a boolean
 #! @Arguments a
@@ -93,8 +93,8 @@
                  IsCapCategoryObject );
 
 #! @Description
-#! The argument is an object $a$ of a category $\mathbf[C]$.
-#! The output is <C>true</C> if $a$ is isomorphic to the zero object of $\mathbf[C]$, 
+#! The argument is an object $a$ of a category $\mathbf{C}$.
+#! The output is <C>true</C> if $a$ is isomorphic to the zero object of $\mathbf{C}$, 
 #! otherwise the output is <C>false</C>.
 #! @Returns a boolean
 #! @Arguments a
@@ -102,8 +102,8 @@
                  IsCapCategoryObject );
 
 #! @Description
-#! The argument is an object $a$ of a category $\mathbf[C]$.
-#! The output is <C>true</C> if $a$ is isomorphic to the zero object of $\mathbf[C]$, 
+#! The argument is an object $a$ of a category $\mathbf{C}$.
+#! The output is <C>true</C> if $a$ is isomorphic to the zero object of $\mathbf{C}$, 
 #! otherwise the output is <C>false</C>.
 #! @Returns a boolean
 #! @Arguments a
@@ -279,17 +279,17 @@ end );
 #! @Description
 #! The argument is an object $A$.
 #! The output is an epimorphism $\pi: P \rightarrow A$
-#! with $P$ a projective object that equals the output of $\mathrm[SomeProjectiveObject](A)$.
-#! @Returns a morphism in $\mathrm[Hom](P,A)$
+#! with $P$ a projective object that equals the output of $\mathrm{SomeProjectiveObject}(A)$.
+#! @Returns a morphism in $\mathrm{Hom}(P,A)$
 #! @Arguments A
 @DeclareAttribute( "EpimorphismFromSomeProjectiveObject",
                   IsCapCategoryObject );
 
 #! @Description
 #! The arguments are an object $A$
-#! and a projective object $P$ that equals the output of $\mathrm[SomeProjectiveObject](A)$.
+#! and a projective object $P$ that equals the output of $\mathrm{SomeProjectiveObject}(A)$.
 #! The output is an epimorphism $\pi: P \rightarrow A$.
-#! @Returns a morphism in $\mathrm[Hom](P,A)$
+#! @Returns a morphism in $\mathrm{Hom}(P,A)$
 #! @Arguments A, P
 @DeclareOperation( "EpimorphismFromSomeProjectiveObjectWithGivenSomeProjectiveObject",
                   [ IsCapCategoryObject, IsCapCategoryObject ] );
@@ -299,7 +299,7 @@ end );
 #! and an epimorphism $\epsilon: B \rightarrow A$.
 #! The output is a morphism $\lambda: P \rightarrow B$ such that
 #! $\epsilon \circ \lambda == \pi$.
-#! @Returns a morphism in $\mathrm[Hom](P,B)$
+#! @Returns a morphism in $\mathrm{Hom}(P,B)$
 #! @Arguments pi, epsilon
 @DeclareOperation( "ProjectiveLift",
                   [ IsCapCategoryMorphism, IsCapCategoryMorphism ] );
@@ -327,17 +327,17 @@ end );
 #! @Description
 #! The argument is an object $A$.
 #! The output is a monomorphism $\iota: A \rightarrow I$
-#! with $I$ an injective object that equals the output of $\mathrm[SomeInjectiveObject](A)$.
-#! @Returns a morphism in $\mathrm[Hom](I,A)$
+#! with $I$ an injective object that equals the output of $\mathrm{SomeInjectiveObject}(A)$.
+#! @Returns a morphism in $\mathrm{Hom}(I,A)$
 #! @Arguments A
 @DeclareAttribute( "MonomorphismIntoSomeInjectiveObject",
                   IsCapCategoryObject );
 
 #! @Description
 #! The arguments are an object $A$
-#! and an injective object $I$ that equals the output of $\mathrm[SomeInjectiveObject](A)$.
+#! and an injective object $I$ that equals the output of $\mathrm{SomeInjectiveObject}(A)$.
 #! The output is a monomorphism $\iota: A \rightarrow I$.
-#! @Returns a morphism in $\mathrm[Hom](I,A)$
+#! @Returns a morphism in $\mathrm{Hom}(I,A)$
 #! @Arguments A, I
 @DeclareOperation( "MonomorphismIntoSomeInjectiveObjectWithGivenSomeInjectiveObject",
                   [ IsCapCategoryObject, IsCapCategoryObject ] );
@@ -348,7 +348,7 @@ end );
 #! and a morphism $\beta: B \rightarrow I$ where $I$ is an injective object.
 #! The output is a morphism $\lambda: A \rightarrow I$ such that
 #! $\lambda \circ \iota == \beta$.
-#! @Returns a morphism in $\mathrm[Hom](A,I)$
+#! @Returns a morphism in $\mathrm{Hom}(A,I)$
 #! @Arguments iota, beta
 @DeclareOperation( "InjectiveColift",
                   [ IsCapCategoryMorphism, IsCapCategoryMorphism ] );
@@ -368,7 +368,7 @@ end );
 
 #! @Description
 #! The argument is an object $A$.
-#! The output is a simplified object $A_[\infty]$.
+#! The output is a simplified object $A_{\infty}$.
 #! @Returns an object
 #! @Arguments A
 @DeclareAttribute( "Simplify",
@@ -385,16 +385,16 @@ end );
 #! @Description
 #! The arguments are an object $A$ and a positive integer $i$ or <C>infinity</C>.
 #! The output is an isomorphism to a simplified object $\iota_A^i: A \rightarrow A_i$.
-#! @Returns a morphism in $\mathrm[Hom](A,A_i)$
+#! @Returns a morphism in $\mathrm{Hom}(A,A_i)$
 #! @Arguments A, i
 @DeclareOperation( "SimplifyObject_IsoFromInputObject",
                   [ IsCapCategoryObject, IsObject ] );
 
 #! @Description
 #! The arguments are an object $A$ and a positive integer $i$ or <C>infinity</C>.
-#! The output is an isomorphism from a simplified object $(\iota_A^i)^[-1]: A_i \rightarrow A$
+#! The output is an isomorphism from a simplified object $(\iota_A^i)^{-1}: A_i \rightarrow A$
 #! which is the inverse of the output of <C>SimplifyObject_IsoFromInputObject</C>.
-#! @Returns a morphism in $\mathrm[Hom](A_i,A)$
+#! @Returns a morphism in $\mathrm{Hom}(A_i,A)$
 #! @Arguments A, i
 @DeclareOperation( "SimplifyObject_IsoToInputObject",
                   [ IsCapCategoryObject, IsObject ] );

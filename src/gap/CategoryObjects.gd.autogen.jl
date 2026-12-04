@@ -23,7 +23,7 @@
 
 #! @Description
 #! The argument is an object $a$.
-#! The output is the category $\mathbf[C]$
+#! The output is the category $\mathbf{C}$
 #! to which $a$ was added.
 #! @Returns a category
 #! @Arguments a

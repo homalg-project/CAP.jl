@@ -899,7 +899,7 @@ end );
     
 end );
 
-## Suppose the source category has 3 objects A, B, C and Hom(A, B) has basis [ f_1, f_2 ],
+## Suppose the source category has 3 objects A, B, C and Hom(A, B) has basis { f_1, f_2 },
 ## then the caching records looks like this:
 ##
 ## values_on_objects =

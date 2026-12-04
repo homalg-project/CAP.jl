@@ -20,7 +20,7 @@
 
 #! @Description
 #! The argument is a morphism $\alpha$.
-#! The output is the category $\mathbf[C]$
+#! The output is the category $\mathbf{C}$
 #! to which $\alpha$ was added.
 #! @Returns a category
 #! @Arguments alpha

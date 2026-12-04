@@ -877,7 +877,7 @@ end );
     
     while true
         
-        substring = RETURN_STRING_BETWEEN_SUBSTRINGS( file, "begin[sequent]", "end[sequent]" );
+        substring = RETURN_STRING_BETWEEN_SUBSTRINGS( file, "begin{sequent}", "end{sequent}" );
         
         if (substring == fail)
             
@@ -887,7 +887,7 @@ end );
         
         file = substring[ 2 ];
         
-        without_align = RETURN_STRING_BETWEEN_SUBSTRINGS( substring[ 1 ], "begin[align*]", "end[align*]" );
+        without_align = RETURN_STRING_BETWEEN_SUBSTRINGS( substring[ 1 ], "begin{align*}", "end{align*}" );
         
         if (without_align == fail)
             
@@ -1169,9 +1169,9 @@ end );
     
     range_replace = range[ 2 ];
     
-    range_replace = ReplacedString( range_replace, "_[Mor]", "" );
+    range_replace = ReplacedString( range_replace, "_{Mor}", "" );
     
-    range_replace = ReplacedString( range_replace, "_[Obj]", "" );
+    range_replace = ReplacedString( range_replace, "_{Obj}", "" );
     
     range_source_tree = SPLIT_SINGLE_PART( range_source );
     

@@ -19,10 +19,17 @@ CAP_INTERNAL_CONSTRUCTIVE_CATEGORIES_RECORD.IsObjectFiniteCategory =
                   ListOfDefiningOperations( "IsCapCategory" ),
                   [ "SetOfObjectsOfCategory" ] ) );
 
+CAP_INTERNAL_CONSTRUCTIVE_CATEGORIES_RECORD.IsLocallyFiniteCategory =
+  DuplicateFreeList(
+          @Concatenation(
+                  ListOfDefiningOperations( "IsCapCategory" ),
+                  [ "MorphismsOfExternalHom" ] ) );
+
 CAP_INTERNAL_CONSTRUCTIVE_CATEGORIES_RECORD.IsFiniteCategory =
   DuplicateFreeList(
           @Concatenation(
                   ListOfDefiningOperations( "IsObjectFiniteCategory" ),
+                  ListOfDefiningOperations( "IsLocallyFiniteCategory" ),
                   [ "SetOfMorphismsOfFiniteCategory" ] ) );
 
 CAP_INTERNAL_CONSTRUCTIVE_CATEGORIES_RECORD.IsFinitelyPresentedCategory =

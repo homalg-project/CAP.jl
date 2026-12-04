@@ -27,6 +27,8 @@
 
 InstallTrueMethod( IsFinite, IsFiniteCategory );
 
+InstallTrueMethod( IsLocallyFiniteCategory, IsFiniteCategory );
+
 InstallTrueMethod( IsObjectFiniteCategory, IsFiniteCategory );
 
 InstallTrueMethod( IsEquivalentToFiniteCategory, IsFiniteCategory );
@@ -56,6 +58,8 @@ InstallTrueMethod( IsLinearCategoryOverCommutativeRing, IsLinearCategoryOverComm
 InstallTrueMethod( IsAbCategory, IsAdditiveCategory );
 
 #= comment for Julia
+InstallTrueMethod( IsFiniteCategory, IsObjectFiniteCategory && IsLocallyFiniteCategory );
+
 InstallTrueMethod( IsCategoryWithEqualizers, IsAdditiveCategory && IsCategoryWithKernels );
 
 InstallTrueMethod( IsCategoryWithKernels, IsAdditiveCategory && IsCategoryWithEqualizers );

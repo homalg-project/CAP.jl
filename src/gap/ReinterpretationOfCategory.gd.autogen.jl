@@ -33,7 +33,7 @@
 #! </Row>
 #! <HorLine/>
 #! <Row>
-#!   <Item>`cat_n = CategoryConstructor_n( cat_[n-1] )`</Item>
+#!   <Item>`cat_n = CategoryConstructor_n( cat_{n-1} )`</Item>
 #! </Row>
 #! <HorLine/>
 #! <Row>

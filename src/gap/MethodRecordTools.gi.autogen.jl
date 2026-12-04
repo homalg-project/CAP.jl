@@ -1506,7 +1506,7 @@ end );
         if (@IsBound( current_rec.output_source_getter_string ))
             
             current_rec.output_source_getter = EvalString( ReplacedStringViaRecord(
-                "( arguments... ) -> getter",
+                """( arguments... ) -> getter""",
                 @rec(
                     arguments = current_rec.input_arguments_names,
                     getter = current_rec.output_source_getter_string,
@@ -1590,7 +1590,7 @@ end );
         if (@IsBound( current_rec.output_range_getter_string ))
             
             current_rec.output_range_getter = EvalString( ReplacedStringViaRecord(
-                "( arguments... ) -> getter",
+                """( arguments... ) -> getter""",
                 @rec(
                     arguments = current_rec.input_arguments_names,
                     getter = current_rec.output_range_getter_string,
@@ -1769,7 +1769,7 @@ end );
 # ! to the category for the basic operation `function_name`.
 # ! Optionally, a weight (default: 100) can be specified which should roughly correspond
 # ! to the computational complexity of the function (lower weight == less complex == faster execution).
-# ! $F: ( input_arguments... ) \mapsto \mathtt[function_name](input_arguments...)$.
+# ! $F: ( input_arguments... ) \mapsto \mathtt{function_name}(input_arguments...)$.
 # ! @Returns nothing
 # ! @Arguments C, F
 @DeclareOperation( "Addfunction_name",

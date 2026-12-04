@@ -142,12 +142,12 @@ DeclareGlobalName( "INSTALL_CAP_CAT_FUNCTIONS" );
 #!  where a pair consists of a category $A_i$ (given as an object in <C>CapCat</C> or as a CAP-category)
 #!  and a boolean $b_i$ for $i == 1, \dots, n$. Instead of a pair
 #!  $[ A_i, b_i ]$, you can also give simply $A_i$, which will be interpreted as
-#!  the pair $[ A_i, \mathtt[false] ]$.
+#!  the pair $[ A_i, \mathtt{false} ]$.
 #!  The third argument is the target <A>B</A> of the functor,
 #!  and it can be given as an object in <C>CapCat</C> or as a CAP-category.
 #!  The output is a functor
 #!  with source given by the product category $D_1 \times ... \times D_n$,
-#!  where $D_i == A_i$ if $b_i == \mathtt[false]$, and $D_i == A_i^[\mathrm[op]]$ otherwise.
+#!  where $D_i == A_i$ if $b_i == \mathtt{false}$, and $D_i == A_i^{\mathrm{op}}$ otherwise.
 #! @Arguments name, list, B
 @DeclareOperation( "CapFunctor",
                   [ IsString, IsList, IsCapCategory ] );
@@ -265,7 +265,7 @@ DeclareGlobalName( "INSTALL_CAP_CAT_FUNCTIONS" );
 #!  where a pair consists of a CAP-category $A_i$
 #!  and a boolean $b_i$ for $i == 1, \dots, n$.
 #! The source of $F$ is given by the product category $D_1 \times ... \times D_n$,
-#!  where $D_i == A_i$ if $b_i == \mathtt[false]$, and $D_i == A_i^[\mathrm[op]]$ otherwise.
+#!  where $D_i == A_i$ if $b_i == \mathtt{false}$, and $D_i == A_i^{\mathrm{op}}$ otherwise.
 #! @Returns IsList
 #! @Arguments F
 @DeclareAttribute( "InputSignature",
@@ -290,8 +290,8 @@ DeclareGlobalName( "INSTALL_CAP_CAT_FUNCTIONS" );
 #! denote the input signature of $F$.
 #! This method tries to install $3$ operations:
 #! an operation $\omega_1$ with the name $s$, an operation $\omega_2$ with 
-#! the name $s\mathtt[OnObjects]$,
-#! and an operation $\omega_3$ with the name $s\mathtt[OnMorphisms]$.
+#! the name $s\mathtt{OnObjects}$,
+#! and an operation $\omega_3$ with the name $s\mathtt{OnMorphisms}$.
 #! The operation $\omega_1$
 #! takes as input either $n$- objects/morphisms in $A_i$
 #! or a single object/morphism in the source of $F$,
