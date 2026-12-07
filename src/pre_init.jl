@@ -16,5 +16,8 @@ include("gap_emulation.jl")
 @DeclareAttribute( "AmbientCategory", IsObject )
 @DeclareAttribute( "UnderlyingCategory", IsObject )
 @DeclareAttribute( "UnderlyingDatum", IsObject )
+@DeclareAttribute( "InclusionFunctor", IsObject )
+@DeclareAttribute( "Arrow", IsObject )
+@DeclareAttribute( "ReversedArrow", IsObject )
 @DeclareOperation( "Visualize" )
 
