@@ -242,39 +242,6 @@ end );
     
 end );
 
-##
-@InstallMethod( SetOfObjects,
-        "for a wrapper category",
-        [ IsWrapperCapCategory ],
-        
-  function( W )
-    
-    return SetOfObjectsOfCategory( W );
-    
-end );
-
-##
-@InstallMethod( SetOfGeneratingMorphisms,
-        "for a wrapper category",
-        [ IsWrapperCapCategory ],
-        
-  function( W )
-    
-    return SetOfGeneratingMorphismsOfCategory( W );
-    
-end );
-
-##
-@InstallMethod( SetOfDefiningRelations,
-        "for a wrapper category",
-        [ IsWrapperCapCategory ],
-        
-  function( W )
-    
-    return SetOfDefiningRelationsOfCategory( W );
-    
-end );
-
 ##################################
 ##
 ## View & Display

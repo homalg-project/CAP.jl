@@ -40,8 +40,6 @@ InstallTrueMethod( IsDiscreteCategory, IsTerminalCategory );
     
     SetIsFiniteCategory( D, true );
     
-    SetIsFinitelyPresentedCategory( D, true );
-    
     SetIsSkeletalCategory( D, true );
     
     SetIsDiscreteCategory( D, true );
@@ -155,22 +153,6 @@ InstallTrueMethod( IsDiscreteCategory, IsTerminalCategory );
     end );
     
     ##
-    AddSetOfGeneratingMorphismsOfCategory( D,
-      function( D )
-        
-        return CapJitTypedExpression( [ ], () -> CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING( "list_of_morphisms", D ) );
-        
-    end );
-    
-    ##
-    AddSetOfDefiningRelationsOfCategory( D,
-      function( D )
-        
-        return CapJitTypedExpression( [ ], () -> CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING( "list_for_defining_relations", D ) );
-        
-    end, 1 );
-    
-    ##
     AddMorphismsOfExternalHom( D,
       function( D, source, target )
         
@@ -187,39 +169,6 @@ InstallTrueMethod( IsDiscreteCategory, IsTerminalCategory );
     return D;
     
 end ) );
-
-##
-@InstallMethod( SetOfObjects,
-        "for a finite skeletal discrete category",
-        [ IsFiniteSkeletalDiscreteCategory ],
-        
-  function( D )
-    
-    return SetOfObjectsOfCategory( D );
-    
-end );
-
-##
-@InstallMethod( SetOfGeneratingMorphisms,
-        "for a finite skeletal discrete category",
-        [ IsFiniteSkeletalDiscreteCategory ],
-        
-  function( D )
-    
-    return SetOfGeneratingMorphismsOfCategory( D );
-    
-end );
-
-##
-@InstallMethod( SetOfDefiningRelations,
-        "for a finite skeletal discrete category",
-        [ IsFiniteSkeletalDiscreteCategory ],
-        
-  function( D )
-    
-    return SetOfDefiningRelationsOfCategory( D );
-    
-end );
 
 #################################
 #

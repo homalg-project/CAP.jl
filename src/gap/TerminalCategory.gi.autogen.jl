@@ -110,22 +110,6 @@
         
     end, 1 );
     
-    ##
-    AddBasisOfExternalHom( T,
-      function( T, object_1, object_2 )
-        
-        return CapJitTypedExpression( [ ], () -> CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING( "list_of_morphisms", T ) );
-        
-    end, 1 );
-    
-    ##
-    AddCoefficientsOfMorphism( T,
-      function( T, morphism )
-        
-        return CapJitTypedExpression( [ ], () -> CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING( "list_of_elements_of_commutative_semiring_of_linear_structure", T ) );
-        
-    end, 1 );
-    
     return T;
     
 end ) );
@@ -274,30 +258,6 @@ end ) );
     end );
     
     ##
-    AddSetOfGeneratingMorphismsOfCategory( T,
-      function( T )
-        
-        return CapJitTypedExpression( [ ], () -> CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING( "list_of_morphisms", T ) );
-        
-    end, 1 );
-    
-    ##
-    AddSetOfDefiningRelationsOfCategory( T,
-      function( T )
-        
-        return CapJitTypedExpression( [ ], () -> CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING( "list_for_defining_relations", T ) );
-        
-    end, 1 );
-    
-    ##
-    AddSetOfDefiningLinearRelationsOfLinearCategory( T,
-      function( T )
-        
-        return CapJitTypedExpression( [ ], () -> CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING( "list_of_morphisms", T ) );
-        
-    end, 1 );
-    
-    ##
     AddMorphismsOfExternalHom( T,
       function( T, object_1, object_2 )
         
@@ -332,26 +292,6 @@ end );
   function( T )
     
     return SetOfMorphismsOfFiniteCategory( T );
-    
-end );
-
-##
-@InstallMethod( SetOfGeneratingMorphisms,
-        [ IsCapTerminalCategoryWithSingleObject ],
-        
-  function( T )
-    
-    return SetOfGeneratingMorphismsOfCategory( T );
-    
-end );
-
-##
-@InstallMethod( SetOfDefiningRelations,
-        [ IsCapTerminalCategoryWithSingleObject ],
-        
-  function( T )
-    
-    return SetOfDefiningRelationsOfCategory( T );
     
 end );
 

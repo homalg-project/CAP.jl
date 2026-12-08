@@ -7,10 +7,10 @@ authors = [
 	"Fabian Zickgraf <f.zickgraf@dashdos.com>"
 ]
 
-# Transpiled from GAP's CAP v2026.12-14
-version = "0.8.28"
+# Transpiled from GAP's CAP v2026.12-06
+version = "0.8.27"
 
-# Current dependencies of GAP's CAP v2026.12-14
+# Current dependencies of GAP's CAP v2026.12-06
 # NeededOtherPackages:
 #   ToolsForHomalg >= 2026.04-01
 # SuggestedOtherPackages:

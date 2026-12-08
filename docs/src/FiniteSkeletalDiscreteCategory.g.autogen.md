@@ -8,16 +8,6 @@ true
 julia> D = FiniteSkeletalDiscreteCategory( (1):(5) )
 FiniteSkeletalDiscreteCategory( [ 1 .. 5 ] )
 
-julia> Display( D )
-A CAP category with name FiniteSkeletalDiscreteCategory( [ 1 .. 5 ] ):
-
-15 primitive operations were used to derive 27 operations for this category which algorithmically
-* IsFiniteCategory
-* IsFinitelyPresentedCategory
-and furthermore mathematically
-* IsDiscreteCategory
-* IsSkeletalCategory
-
 julia> one = ObjectConstructor( D, 1 )
 <An object in FiniteSkeletalDiscreteCategory( [ 1 .. 5 ] )>
 
@@ -52,16 +42,10 @@ v
 julia> IsEqualForMorphisms( PreCompose( id_one, id_one ), id_one )
 true
 
-julia> Length( SetOfObjects( D ) )
+julia> Length( SetOfObjectsOfCategory( D ) )
 5
 
-julia> Length( SetOfMorphisms( D ) )
+julia> Length( SetOfMorphismsOfFiniteCategory( D ) )
 5
-
-julia> Length( SetOfGeneratingMorphisms( D ) )
-0
-
-julia> Length( SetOfDefiningRelations( D ) )
-0
 
 ```

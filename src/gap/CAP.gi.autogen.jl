@@ -31,14 +31,6 @@ InstallTrueMethod( IsLocallyFiniteCategory, IsFiniteCategory );
 
 InstallTrueMethod( IsObjectFiniteCategory, IsFiniteCategory );
 
-InstallTrueMethod( IsObjectFiniteCategory, IsFinitelyGeneratedCategory );
-
-InstallTrueMethod( IsFinitelyGeneratedCategory, IsFinitelyPresentedCategory );
-
-InstallTrueMethod( IsFinitelyGeneratedCategory, IsFinitelyPresentedLinearCategory );
-
-InstallTrueMethod( IsLinearCategoryOverCommutativeSemiring, IsFinitelyPresentedLinearCategory );
-
 InstallTrueMethod( IsEquivalentToFiniteCategory, IsFiniteCategory );
 
 InstallTrueMethod( IsCategoryWithInitialObject, IsCategoryWithZeroObject );

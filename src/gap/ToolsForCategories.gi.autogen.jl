@@ -78,11 +78,7 @@ end );
 #####################################
 
 @InstallGlobalFunction( "CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING", function ( string, args... )
-    local category, is_ring_element, ring, n, integer, list_of_integers;
-    
-    integer = @rec( filter = IsInt );
-    
-    list_of_integers = CapJitDataTypeOfListOf( integer );
+  local category, is_ring_element, ring, n;
     
     if (@not IsString( string ))
         
@@ -116,7 +112,7 @@ end );
         
     elseif (string == "integer")
         
-        return integer;
+        return @rec( filter = IsInt );
         
     elseif (string == "nonneg_integer_or_infinity")
         
@@ -140,7 +136,7 @@ end );
         
     elseif (string == "list_of_integers")
         
-        return list_of_integers;
+        return CapJitDataTypeOfListOf( @rec( filter = IsInt ) );
         
     elseif (string == "list_of_objects")
         
@@ -153,10 +149,6 @@ end );
     elseif (string == "list_of_lists_of_morphisms")
         
         return CapJitDataTypeOfListOf( CapJitDataTypeOfListOf( CapJitDataTypeOfMorphismOfCategory( category ) ) );
-        
-    elseif (string == "list_for_defining_relations")
-        
-        return CapJitDataTypeOfListOf( CapJitDataTypeOfNTupleOf( 4, integer, integer, list_of_integers, list_of_integers ) );
         
     elseif (string == "list_of_twocells")
         

@@ -432,17 +432,6 @@ end );
 end );
 
 ##
-@InstallMethod( SetOfGeneratingMorphismsAsUnresolvableAttribute,
-        [ IsCapCategory ],
-        
-  SetOfGeneratingMorphismsOfCategory );
-
-##
-@InstallMethod( SetOfDefiningRelationsAsUnresolvableAttribute,
-        [ IsCapCategory ],
-        
-  SetOfDefiningRelationsOfCategory );
-
 @InstallMethod( HomStructure,
                [ IsCapCategoryMorphism, IsCapCategoryMorphism ],
                

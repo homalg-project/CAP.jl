@@ -35,6 +35,9 @@ false
 julia> IsWellDefined( z )
 true
 
+julia> Length( SetOfObjects( T ) )
+1
+
 julia> id_z = IdentityMorphism( z )
 <A morphism in TerminalCategoryWithSingleObject( )>
 
@@ -50,23 +53,8 @@ true
 julia> IsCongruentForMorphisms( id_z, fn_z )
 true
 
-julia> Length( SetOfObjects( T ) )
-1
-
 julia> Length( SetOfMorphisms( T ) )
 1
-
-julia> Length( SetOfGeneratingMorphisms( T ) )
-0
-
-julia> Length( SetOfDefiningRelations( T ) )
-0
-
-julia> Length( BasisOfExternalHom( z, z ) )
-0
-
-julia> Length( CoefficientsOfMorphism( id_z ) )
-0
 
 julia> IsLiftable( id_z, fn_z )
 true
@@ -91,59 +79,5 @@ julia> Coproduct( T, [ ] )
 
 julia> Coequalizer( T, z, [ ] )
 <An object in TerminalCategoryWithSingleObject( )>
-
-julia> Top = Opposite( T )
-Opposite( TerminalCategoryWithSingleObject( ) )
-
-julia> zop = TerminalObject( Top )
-<An object in Opposite( TerminalCategoryWithSingleObject( ) )>
-
-julia> id_zop = IdentityMorphism( zop )
-<A morphism in Opposite( TerminalCategoryWithSingleObject( ) )>
-
-julia> Length( SetOfObjects( Top ) )
-1
-
-julia> Length( SetOfMorphisms( Top ) )
-1
-
-julia> Length( SetOfGeneratingMorphisms( Top ) )
-0
-
-julia> Length( SetOfDefiningRelations( Top ) )
-0
-
-julia> Length( BasisOfExternalHom( zop, zop ) )
-0
-
-julia> Length( CoefficientsOfMorphism( id_zop ) )
-0
-
-julia> W = WrapperCategory( T, @rec( ) )
-WrapperCategory( TerminalCategoryWithSingleObject( ) )
-
-julia> zw = TerminalObject( W )
-<An object in WrapperCategory( TerminalCategoryWithSingleObject( ) )>
-
-julia> id_zw = IdentityMorphism( zw )
-<A morphism in WrapperCategory( TerminalCategoryWithSingleObject( ) )>
-
-julia> Length( SetOfObjects( W ) )
-1
-
-julia> Length( SetOfMorphisms( W ) )
-1
-
-julia> Length( SetOfGeneratingMorphisms( W ) )
-0
-
-julia> Length( SetOfDefiningRelations( W ) )
-0
-
-julia> Length( BasisOfExternalHom( zw, zw ) )
-0
-
-julia> Length( CoefficientsOfMorphism( id_zw ) )
-0
 
 ```
