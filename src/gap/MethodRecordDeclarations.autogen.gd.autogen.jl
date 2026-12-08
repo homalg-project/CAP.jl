@@ -4307,6 +4307,44 @@
 #! @Description
 #! The arguments are a category $C$ and a function $F$.
 #! This operation adds the given function $F$
+#! to the category for the basic operation `SetOfDefiningLinearRelationsOfLinearCategory`.
+#! Optionally, a weight (default: 100) can be specified which should roughly correspond
+#! to the computational complexity of the function (lower weight == less complex == faster execution).
+#! $F: (  ) \mapsto \mathtt{SetOfDefiningLinearRelationsOfLinearCategory}()$.
+#! @Returns nothing
+#! @Arguments C, F
+@DeclareOperation( "AddSetOfDefiningLinearRelationsOfLinearCategory",
+                  [ IsCapCategory, IsFunction ] );
+
+#! @Arguments C, F, weight
+@DeclareOperation( "AddSetOfDefiningLinearRelationsOfLinearCategory",
+                  [ IsCapCategory, IsFunction, IsInt ] );
+#! @EndGroup
+
+
+#! @BeginGroup
+#! @Description
+#! The arguments are a category $C$ and a function $F$.
+#! This operation adds the given function $F$
+#! to the category for the basic operation `SetOfDefiningRelationsOfCategory`.
+#! Optionally, a weight (default: 100) can be specified which should roughly correspond
+#! to the computational complexity of the function (lower weight == less complex == faster execution).
+#! $F: (  ) \mapsto \mathtt{SetOfDefiningRelationsOfCategory}()$.
+#! @Returns nothing
+#! @Arguments C, F
+@DeclareOperation( "AddSetOfDefiningRelationsOfCategory",
+                  [ IsCapCategory, IsFunction ] );
+
+#! @Arguments C, F, weight
+@DeclareOperation( "AddSetOfDefiningRelationsOfCategory",
+                  [ IsCapCategory, IsFunction, IsInt ] );
+#! @EndGroup
+
+
+#! @BeginGroup
+#! @Description
+#! The arguments are a category $C$ and a function $F$.
+#! This operation adds the given function $F$
 #! to the category for the basic operation `SetOfGeneratingMorphismsOfCategory`.
 #! Optionally, a weight (default: 100) can be specified which should roughly correspond
 #! to the computational complexity of the function (lower weight == less complex == faster execution).

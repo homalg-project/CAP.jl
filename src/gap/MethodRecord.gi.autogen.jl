@@ -45,6 +45,18 @@ SetOfGeneratingMorphismsOfCategory = @rec(
   dual_operation = "SetOfGeneratingMorphismsOfCategory",
 ),
 
+SetOfDefiningRelationsOfCategory = @rec(
+  filter_list = [ "category" ],
+  return_type = "list_for_defining_relations",
+  dual_operation = "SetOfDefiningRelationsOfCategory",
+),
+
+SetOfDefiningLinearRelationsOfLinearCategory = @rec(
+  filter_list = [ "category" ],
+  return_type = "list_of_morphisms",
+  dual_operation = "SetOfDefiningLinearRelationsOfLinearCategory",
+),
+
 LiftAlongMonomorphism = @rec(
   filter_list = [ "category", "morphism", "morphism" ],
   input_arguments_names = [ "cat", "iota", "tau" ],

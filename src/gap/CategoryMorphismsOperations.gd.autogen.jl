@@ -966,6 +966,94 @@ end );
 
 ###################################
 ##
+#! @Section SetOfDefiningRelations
+##
+###################################
+
+#! @Description
+#!  Return a list of quadruples where the first two entries are integers
+#!  (for the indices of the source and target objects as listed in <C>SetOfObjectsOfCategory</C>)
+#!  and the third and fourth entries are (possibly) empty list of integers
+#!  (for the indices of the generating morphisms listed in <C>SetOfGeneratingMorphismsOfCategory</C>).
+#! @Arguments C
+#! @Returns a list of quadruples
+@DeclareAttribute( "SetOfDefiningRelationsOfCategory",
+        IsCapCategory );
+
+#! @Description
+#!  Return a list of quadruples where the first two entries are integers
+#!  (for the indices of the source and target objects as listed in <C>SetOfObjectsOfCategory</C>)
+#!  and the third and fourth entries are (possibly) empty list of integers
+#!  (for the indices of the generating morphisms listed in <C>SetOfGeneratingMorphismsOfCategory</C>).
+#!  The corresponding &CAP; operation is <C>SetOfDefiningRelationsOfCategory</C>.
+#! @Arguments C
+#! @Returns a list of quadruples
+@DeclareAttribute( "SetOfDefiningRelations", IsCapCategory );
+
+CapJitAddTypeSignature( "SetOfDefiningRelations", [ IsCapCategory ],
+  function ( input_types )
+    local integer, list_of_integers;
+    
+    integer = @rec( filter = IsInt );
+    
+    list_of_integers = CapJitDataTypeOfListOf( integer );
+    
+    return CapJitDataTypeOfListOf( CapJitDataTypeOfNTupleOf( 4, integer, integer, list_of_integers, list_of_integers ) );
+    
+end );
+
+@DeclareAttribute( "SetOfDefiningRelationsAsUnresolvableAttribute", IsCapCategory );
+
+CapJitAddTypeSignature( "SetOfDefiningRelationsAsUnresolvableAttribute", [ IsCapCategory ],
+  function ( input_types )
+    local integer, list_of_integers;
+    
+    integer = @rec( filter = IsInt );
+    
+    list_of_integers = CapJitDataTypeOfListOf( integer );
+    
+    return CapJitDataTypeOfListOf( CapJitDataTypeOfNTupleOf( 4, integer, integer, list_of_integers, list_of_integers ) );
+    
+end );
+
+###################################
+##
+#! @Section SetOfDefiningLinearRelations
+##
+###################################
+
+#! @Description
+#!  Return a list of generating relations of the finitely generated linear category <A>C</A>.
+#! @Arguments C
+#! @Returns a list of a &CAP; category morphisms
+@DeclareAttribute( "SetOfDefiningLinearRelationsOfLinearCategory",
+        IsCapCategory );
+
+#! @Description
+#!  Return a list of generating relations of the finitely generated linear category <A>C</A>.
+#!  The corresponding &CAP; operation is <C>SetOfDefiningLinearRelationsOfLinearCategory</C>.
+#! @Arguments C
+#! @Returns a list of a &CAP; category morphisms
+@DeclareAttribute( "SetOfDefiningLinearRelations", IsCapCategory );
+
+#CapJitAddTypeSignature( "SetOfDefiningLinearRelations", [ IsCapCategory ],
+#  function ( input_types )
+#    
+#    #TODO
+#    
+#end );
+
+@DeclareAttribute( "SetOfDefiningLinearRelationsAsUnresolvableAttribute", IsCapCategory );
+
+#CapJitAddTypeSignature( "SetOfDefiningLinearRelationsOfLinearCategory", [ IsCapCategory ],
+#  function ( input_types )
+#    
+#    #TODO
+#    
+#end );
+
+###################################
+##
 #! @Section Homomorphism structures
 ##
 ###################################

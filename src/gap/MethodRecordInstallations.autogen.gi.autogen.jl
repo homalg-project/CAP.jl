@@ -6693,6 +6693,56 @@ end );
     )
 );
 
+## SetOfDefiningLinearRelationsOfLinearCategory
+@InstallMethod( AddSetOfDefiningLinearRelationsOfLinearCategory,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "SetOfDefiningLinearRelationsOfLinearCategory", category, func, -1 );
+    
+end );
+
+@InstallMethod( AddSetOfDefiningLinearRelationsOfLinearCategory,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    @FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "SetOfDefiningLinearRelationsOfLinearCategory", category, func, weight; IsPrecompiledDerivation = IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
+## SetOfDefiningRelationsOfCategory
+@InstallMethod( AddSetOfDefiningRelationsOfCategory,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "SetOfDefiningRelationsOfCategory", category, func, -1 );
+    
+end );
+
+@InstallMethod( AddSetOfDefiningRelationsOfCategory,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    @FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "SetOfDefiningRelationsOfCategory", category, func, weight; IsPrecompiledDerivation = IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
 ## SetOfGeneratingMorphismsOfCategory
 @InstallMethod( AddSetOfGeneratingMorphismsOfCategory,
                [ IsCapCategory, IsFunction ],
