@@ -1185,6 +1185,56 @@ AddDerivationToCAP( CoproductFunctorial,
     
 end; is_with_given_derivation = true );
 
+## DecompositionOfMorphismInFinitelyGeneratedCategory
+@InstallMethod( AddDecompositionOfMorphismInFinitelyGeneratedCategory,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "DecompositionOfMorphismInFinitelyGeneratedCategory", category, func, -1 );
+    
+end );
+
+@InstallMethod( AddDecompositionOfMorphismInFinitelyGeneratedCategory,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    @FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "DecompositionOfMorphismInFinitelyGeneratedCategory", category, func, weight; IsPrecompiledDerivation = IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
+## DecompositionOfMorphismInFinitelyGeneratedLinearCategory
+@InstallMethod( AddDecompositionOfMorphismInFinitelyGeneratedLinearCategory,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "DecompositionOfMorphismInFinitelyGeneratedLinearCategory", category, func, -1 );
+    
+end );
+
+@InstallMethod( AddDecompositionOfMorphismInFinitelyGeneratedLinearCategory,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    @FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "DecompositionOfMorphismInFinitelyGeneratedLinearCategory", category, func, weight; IsPrecompiledDerivation = IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
 ## DirectProduct
 @InstallMethod( AddDirectProduct,
                [ IsCapCategory, IsFunction ],
@@ -3675,6 +3725,56 @@ end );
         function( CAP_NAMED_ARGUMENTS, category, func, weight )
             
             AddCapOperation( "IsTerminal", category, func, weight; IsPrecompiledDerivation = IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
+## IsWeakInitial
+@InstallMethod( AddIsWeakInitial,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "IsWeakInitial", category, func, -1 );
+    
+end );
+
+@InstallMethod( AddIsWeakInitial,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    @FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "IsWeakInitial", category, func, weight; IsPrecompiledDerivation = IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
+## IsWeakTerminal
+@InstallMethod( AddIsWeakTerminal,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "IsWeakTerminal", category, func, -1 );
+    
+end );
+
+@InstallMethod( AddIsWeakTerminal,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    @FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "IsWeakTerminal", category, func, weight; IsPrecompiledDerivation = IsPrecompiledDerivation );
             
         end
     )
@@ -6688,6 +6788,56 @@ end );
         function( CAP_NAMED_ARGUMENTS, category, func, weight )
             
             AddCapOperation( "RandomObjectByList", category, func, weight; IsPrecompiledDerivation = IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
+## SetOfDefiningLinearRelationsOfLinearCategory
+@InstallMethod( AddSetOfDefiningLinearRelationsOfLinearCategory,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "SetOfDefiningLinearRelationsOfLinearCategory", category, func, -1 );
+    
+end );
+
+@InstallMethod( AddSetOfDefiningLinearRelationsOfLinearCategory,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    @FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "SetOfDefiningLinearRelationsOfLinearCategory", category, func, weight; IsPrecompiledDerivation = IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
+## SetOfDefiningRelationsOfCategory
+@InstallMethod( AddSetOfDefiningRelationsOfCategory,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "SetOfDefiningRelationsOfCategory", category, func, -1 );
+    
+end );
+
+@InstallMethod( AddSetOfDefiningRelationsOfCategory,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    @FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "SetOfDefiningRelationsOfCategory", category, func, weight; IsPrecompiledDerivation = IsPrecompiledDerivation );
             
         end
     )

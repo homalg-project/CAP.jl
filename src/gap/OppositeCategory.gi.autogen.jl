@@ -350,6 +350,14 @@ end );
                 
                 return_statement = "return result;";
 
+            elseif (return_type == "list_for_defining_relations")
+                
+                return_statement = "return List( result, quadruple -> @NTupleGAP( 4, quadruple[2], quadruple[1], Reversed( quadruple[3] ), Reversed( quadruple[4] ) ) );";
+                
+            elseif (return_type == "list_for_defining_linear_relations")
+                
+                return_statement = "return List( result, quadruple -> @NTupleGAP( 4, quadruple[2], quadruple[1], quadruple[3], List( quadruple[4], word -> Reversed( word ) ) ) );";
+                
             else
                 
                 Error( "this case is not handled yet" );
@@ -592,6 +600,85 @@ end ) );
                 FinalizeCategory = FinalizeCategory );
     
 end ) );
+
+##
+@InstallMethod( SetOfObjects,
+        "for an opposite category",
+        [ WasCreatedAsOppositeCategory ],
+        
+  function( op_cat )
+    
+    return SetOfObjectsOfCategory( op_cat );
+    
+end );
+
+##
+@InstallMethod( SetOfGeneratingMorphisms,
+        "for an opposite category",
+        [ WasCreatedAsOppositeCategory ],
+        
+  function( op_cat )
+    
+    return SetOfGeneratingMorphismsOfCategory( op_cat );
+    
+end );
+
+##
+@InstallMethod( SetOfDefiningRelations,
+        "for an opposite category",
+        [ WasCreatedAsOppositeCategory ],
+        
+  function( op_cat )
+    
+    return SetOfDefiningRelationsOfCategory( op_cat );
+    
+end );
+
+##
+@InstallMethod( SetOfDefiningLinearRelations,
+        "for an opposite category",
+        [ WasCreatedAsOppositeCategory ],
+        
+  function( op_cat )
+    
+    return SetOfDefiningLinearRelationsOfLinearCategory( op_cat );
+    
+end );
+
+#= comment for Julia
+##
+@InstallMethod( \.,
+        "for an opposite category and a positive integer",
+        [ IsCapCategory && WasCreatedAsOppositeCategory, IsPosInt ],
+        
+  function( op_cat, string_as_int )
+    local name, cat, c;
+    
+    name = NameRNam( string_as_int );
+    
+    cat = OppositeCategory( op_cat );
+    
+    c = cat[name];
+    
+    if (IsCapCategoryObject( c ) && IsIdenticalObj( CapCategory( c ), cat ))
+        
+        return ObjectConstructor( op_cat, c );
+        
+    elseif (IsCapCategoryMorphism( c ) && IsIdenticalObj( CapCategory( c ), cat ))
+        
+        return MorphismConstructor( op_cat,
+                       ObjectConstructor( op_cat, Target( c ) ),
+                       c,
+                       ObjectConstructor( op_cat, Source( c ) ) );
+        
+    else
+        
+        Error( "`c` is neither an object nor a morphism in the category `cat = OppositeCategory( op_cat )`\n" );
+        
+    end;
+    
+end );
+# =#
 
 ##################################
 ##

@@ -40,6 +40,8 @@ InstallTrueMethod( IsDiscreteCategory, IsTerminalCategory );
     
     SetIsFiniteCategory( D, true );
     
+    SetIsFinitelyPresentedCategory( D, true );
+    
     SetIsSkeletalCategory( D, true );
     
     SetIsDiscreteCategory( D, true );
@@ -153,10 +155,38 @@ InstallTrueMethod( IsDiscreteCategory, IsTerminalCategory );
     end );
     
     ##
+    AddSetOfGeneratingMorphismsOfCategory( D,
+      function( D )
+        
+        return CapJitTypedExpression( [ ], () -> CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING( "list_of_morphisms", D ) );
+        
+    end );
+    
+    ## all morphisms are identity morphisms, which are represented by the empty word
+    AddDecompositionOfMorphismInFinitelyGeneratedCategory( D,
+      function( D, morphism )
+        
+        return CapJitTypedExpression( [ ], () -> CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING( "list_of_integers", D ) );
+        
+    end );
+    
+    ##
+    AddSetOfDefiningRelationsOfCategory( D,
+      function( D )
+        
+        return CapJitTypedExpression( [ ], () -> CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING( "list_for_defining_relations", D ) );
+        
+    end, 1 );
+    
+    ##
     AddMorphismsOfExternalHom( D,
       function( D, source, target )
+        local endo;
         
-        return [ IdentityMorphism( D, source ) ][Filtered( [ 1 ], i -> IsEqualForObjects( D, source, target ) )];
+        ## a trick to avoid an if/else statement (see ?CompilerForCAP:Requirements):
+        endo = IsEqualForObjects( D, source, target );
+        
+        return [ IdentityMorphism( D, source ) ][Filtered( [ 1 ], i -> endo )];
         
     end );
     
@@ -169,6 +199,39 @@ InstallTrueMethod( IsDiscreteCategory, IsTerminalCategory );
     return D;
     
 end ) );
+
+##
+@InstallMethod( SetOfObjects,
+        "for a finite skeletal discrete category",
+        [ IsFiniteSkeletalDiscreteCategory ],
+        
+  function( D )
+    
+    return SetOfObjectsOfCategory( D );
+    
+end );
+
+##
+@InstallMethod( SetOfGeneratingMorphisms,
+        "for a finite skeletal discrete category",
+        [ IsFiniteSkeletalDiscreteCategory ],
+        
+  function( D )
+    
+    return SetOfGeneratingMorphismsOfCategory( D );
+    
+end );
+
+##
+@InstallMethod( SetOfDefiningRelations,
+        "for a finite skeletal discrete category",
+        [ IsFiniteSkeletalDiscreteCategory ],
+        
+  function( D )
+    
+    return SetOfDefiningRelationsOfCategory( D );
+    
+end );
 
 #################################
 #

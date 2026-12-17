@@ -23,6 +23,23 @@ end; CategoryFilter = IsTerminalCategory );
 
 ###########################
 ##
+## In an object finite category
+##
+###########################
+
+##
+AddDerivationToCAP( RandomObjectByInteger,
+        "RandomObjectByInteger using SetOfObjectsOfCategory",
+        [ [ SetOfObjectsOfCategory, 1 ] ],
+
+  function( cat, n ) # n will be ignored
+
+    return Random( SetOfObjectsOfCategory( cat ) );
+
+end; CategoryFilter = IsObjectFiniteCategory );
+
+###########################
+##
 ## In a finite category
 ##
 ###########################
@@ -70,6 +87,355 @@ AddDerivationToCAP( SetOfMorphismsOfFiniteCategory,
     
 end; CategoryFilter = IsFiniteCategory );
 
+##
+AddDerivationToCAP( RandomMorphismByInteger,
+        "RandomMorphismByInteger using SetOfMorphismsOfFiniteCategory",
+        [ [ SetOfMorphismsOfFiniteCategory, 1 ] ],
+
+  function( cat, n )
+
+    return Random( SetOfMorphismsOfFiniteCategory( cat ) );
+
+end; CategoryFilter = IsFiniteCategory );
+
+AddDerivationToCAP( RandomMorphismWithFixedSourceByInteger,
+        "RandomMorphismWithFixedSourceByInteger using SetOfMorphismsOfFiniteCategory",
+        [ [ SetOfMorphismsOfFiniteCategory, 1 ],
+          [ IsEqualForObjects, 2 ] ],
+        
+  function( cat, S, n )
+    
+    return Random( Filtered( SetOfMorphismsOfFiniteCategory( cat ),
+                      m -> IsEqualForObjects( cat, S, Source( m ) ) ) );
+    
+end; CategoryFilter = IsFiniteCategory );
+
+AddDerivationToCAP( RandomMorphismWithFixedRangeByInteger,
+        "RandomMorphismWithFixedRangeByInteger using SetOfMorphismsOfFiniteCategory",
+        [ [ SetOfMorphismsOfFiniteCategory, 1 ],
+          [ IsEqualForObjects, 2 ] ],
+        
+  function( cat, R, n )
+    
+    return Random( Filtered( SetOfMorphismsOfFiniteCategory( cat ),
+                      m -> IsEqualForObjects( cat, R, Range( m ) ) ) );
+    
+end; CategoryFilter = IsFiniteCategory );
+
+AddDerivationToCAP( RandomMorphismWithFixedSourceAndRangeByInteger,
+        "RandomMorphismWithFixedSourceAndRangeByInteger using SetOfMorphismsOfFiniteCategory",
+        [ [ SetOfMorphismsOfFiniteCategory, 1 ],
+          [ IsHomSetInhabited, 1 ],
+          [ IsEqualForObjects, 4 ]],
+        
+  function( cat, S, R, n )
+    
+    if (@not IsHomSetInhabited( cat, S, R ))
+        
+      Error( "ExternalHom of given objects is not inhabited" );
+        
+    end;
+    
+    return Random( Filtered( SetOfMorphismsOfFiniteCategory( cat ),
+                      m -> IsEqualForObjects( cat, R, Range( m ) ) &&
+                      IsEqualForObjects( cat, S, Range( m ) )) );
+
+end; CategoryFilter = IsFiniteCategory );
+
+###########################
+##
+## Random Methods in a locally finite category with Morphisms of External Hom and Random Object
+##
+###########################
+
+##
+AddDerivationToCAP( RandomMorphismWithFixedSourceAndRangeByInteger,
+        "RandomMorphismWithFixedSourceAndRangeByInteger and MorphismsOfExternalHom",
+        [ [ MorphismsOfExternalHom, 1 ],
+          [ IsHomSetInhabited, 1 ] ],
+        
+  function( cat, S, R, n )
+    
+    if (@not IsHomSetInhabited( cat, S, R ))
+      
+      Error( "ExternalHom of given objects is not inhabited" );
+      
+    end;
+    
+    return Random( MorphismsOfExternalHom( cat, S, R ) );
+    
+end; CategoryFilter = IsLocallyFiniteCategory );
+
+##
+AddDerivationToCAP( RandomMorphismWithFixedSourceByInteger,
+        "RandomMorphismWithFixedSourceByInteger using RandomObjectByInteger and MorphismsOfExternalHom",
+        [ [ RandomObjectByInteger, 2 ],
+          [ IsHomSetInhabited, 2 ],
+          [ MorphismsOfExternalHom, 1 ] ],
+        
+  function( cat, S, n )
+    local R, i, R_temp;
+      
+    R = S;
+      
+    for i in (0):(n)
+        
+      R_temp = RandomObjectByInteger( cat, n );
+        
+      if (IsHomSetInhabited( cat, S, R_temp ))
+    
+        R = R_temp;
+        
+        break;
+          
+      end;
+      
+    end;
+        
+    return Random( MorphismsOfExternalHom( cat, S, R ) );
+
+end; CategoryFilter = IsLocallyFiniteCategory );
+
+##
+AddDerivationToCAP( RandomMorphismWithFixedRangeByInteger,
+        "RandomMorphismWithFixedRangeByInteger using RandomObjectByInteger and MorphismsOfExternalHom",
+        [ [ RandomObjectByInteger, 2 ],
+          [ IsHomSetInhabited, 2 ],
+          [ MorphismsOfExternalHom, 1 ] ],
+        
+  function( cat, R, n )
+    local S, i, S_temp;
+    
+    S = R;
+    
+    for i in (0):(n)
+        
+      S_temp = RandomObjectByInteger( cat, n );
+        
+      if (IsHomSetInhabited( cat, S_temp, R ))
+          
+        S = S_temp;
+        
+        break;
+        
+      end;
+      
+    end;
+        
+    return Random( MorphismsOfExternalHom( cat, S, R ) );
+
+end; CategoryFilter = IsLocallyFiniteCategory );
+
+##
+AddDerivationToCAP( RandomMorphismByInteger,
+        "RandomMorphismByInteger using RandomObjectByInteger and MorphismsOfExternalHom",
+        [ [ RandomObjectByInteger, 3 ],
+          [ IsHomSetInhabited, 2 ],
+          [ MorphismsOfExternalHom, 1 ] ],
+        
+  function( cat, n )
+    local S, R, i, R_temp;
+      
+    S = RandomObjectByInteger( cat, n );
+    
+    R = S;
+      
+    for i in (0):(n)
+      
+      R_temp = RandomObjectByInteger( cat, n );
+        
+      if (IsHomSetInhabited( cat, S, R_temp ))
+          
+        R = R_temp;
+        
+        break;
+        
+      end;
+      
+    end;
+    
+    return Random( MorphismsOfExternalHom( cat, S, R ) );
+
+end; CategoryFilter = IsLocallyFiniteCategory );
+
+###########################
+##
+## For a Category Equipped With Homomorphism Structure and RandomMorphism Methods in the Range Category
+##
+###########################
+
+##
+AddDerivationToCAP( RandomMorphismByInteger,
+        "RandomMorphismByInteger using RandomMorphismByInteger in RangeCategoryOfHomomorphismStructure",
+        [ [ RandomObjectByInteger, 3 ],
+          [ DistinguishedObjectOfHomomorphismStructure, 1 ],
+          [ HomomorphismStructureOnObjects, 3 ],
+          [ IsHomSetInhabited, 2, RangeCategoryOfHomomorphismStructure ],
+          [ RandomMorphismWithFixedSourceAndRangeByInteger, 1, RangeCategoryOfHomomorphismStructure ],
+          [ InterpretMorphismFromDistinguishedObjectToHomomorphismStructureAsMorphism, 1 ],
+        ],
+        
+  function( cat, n )
+    local source, range, range_temp, range_category, distinguished_object, hom, mor, i;
+    
+    range_category = RangeCategoryOfHomomorphismStructure( cat );
+    
+    distinguished_object = DistinguishedObjectOfHomomorphismStructure( cat );
+    
+    source = RandomObjectByInteger( cat, n );
+    
+    range = source;
+        
+    for i in (0):(n)
+      
+      range_temp = RandomObjectByInteger( cat, n );
+      
+      hom = HomomorphismStructureOnObjects( cat, source, range_temp );
+      
+      if (IsHomSetInhabited( range_category, distinguished_object, hom ))
+        
+        range = range_temp;
+          
+        break;
+        
+      end;
+    
+    end;
+    
+    hom = HomomorphismStructureOnObjects( cat, source, range );
+    
+    mor = RandomMorphismWithFixedSourceAndRangeByInteger( range_category, distinguished_object, hom, n );
+    
+    return InterpretMorphismFromDistinguishedObjectToHomomorphismStructureAsMorphism( cat, source, range, mor );
+    
+end,
+    CategoryGetters = @rec( range_category = RangeCategoryOfHomomorphismStructure ),
+    CategoryFilter = IsEquippedWithHomomorphismStructure );
+
+##
+AddDerivationToCAP( RandomMorphismWithFixedSourceByInteger,
+        "RandomMorphismByInteger using RandomMorphismByInteger in RangeCategoryOfHomomorphismStructure",
+        [ [ RandomObjectByInteger, 2 ],
+          [ DistinguishedObjectOfHomomorphismStructure, 1 ],
+          [ HomomorphismStructureOnObjects, 3 ],
+          [ IsHomSetInhabited, 2, RangeCategoryOfHomomorphismStructure ],
+          [ RandomMorphismWithFixedSourceAndRangeByInteger, 1, RangeCategoryOfHomomorphismStructure ],
+          [ InterpretMorphismFromDistinguishedObjectToHomomorphismStructureAsMorphism, 1 ],
+        ],
+        
+  function( cat, source, n )
+    local range, range_temp, range_category, distinguished_object, hom, mor, i;
+    
+    range_category = RangeCategoryOfHomomorphismStructure( cat );
+    
+    distinguished_object = DistinguishedObjectOfHomomorphismStructure( cat );
+    
+    range = source;
+        
+    for i in (0):(n)
+      
+      range_temp = RandomObjectByInteger( cat, n );
+      
+      hom = HomomorphismStructureOnObjects( cat, source, range_temp );
+      
+      if (IsHomSetInhabited( range_category, distinguished_object, hom ))
+        
+        range = range_temp;
+          
+        break;
+        
+      end;
+    
+    end;
+    
+    hom = HomomorphismStructureOnObjects( cat, source, range );
+    
+    mor = RandomMorphismWithFixedSourceAndRangeByInteger( range_category, distinguished_object, hom, n );
+    
+    return InterpretMorphismFromDistinguishedObjectToHomomorphismStructureAsMorphism( cat, source, range, mor );
+    
+end,
+    CategoryGetters = @rec( range_category = RangeCategoryOfHomomorphismStructure ),
+    CategoryFilter = IsEquippedWithHomomorphismStructure );
+
+##
+AddDerivationToCAP( RandomMorphismWithFixedRangeByInteger,
+        "RandomMorphismByInteger using RandomMorphismByInteger in RangeCategoryOfHomomorphismStructure",
+        [ [ RandomObjectByInteger, 2 ],
+          [ DistinguishedObjectOfHomomorphismStructure, 1 ],
+          [ HomomorphismStructureOnObjects, 3 ],
+          [ IsHomSetInhabited, 2, RangeCategoryOfHomomorphismStructure ],
+          [ RandomMorphismWithFixedSourceAndRangeByInteger, 1, RangeCategoryOfHomomorphismStructure ],
+          [ InterpretMorphismFromDistinguishedObjectToHomomorphismStructureAsMorphism, 1 ],
+        ],
+        
+  function( cat, range, n )
+    local source, source_temp, range_category, distinguished_object, hom, mor, i;
+    
+    range_category = RangeCategoryOfHomomorphismStructure( cat );
+    
+    distinguished_object = DistinguishedObjectOfHomomorphismStructure( cat );
+    
+    source = range;
+        
+    for i in (0):(n)
+      
+      source_temp = RandomObjectByInteger( cat, n );
+      
+      hom = HomomorphismStructureOnObjects( cat, source_temp, range );
+      
+      if (IsHomSetInhabited( range_category, distinguished_object, hom ))
+        
+        source = source_temp;
+          
+        break;
+        
+      end;
+    
+    end;
+    
+    hom = HomomorphismStructureOnObjects( cat, source, range );
+    
+    mor = RandomMorphismWithFixedSourceAndRangeByInteger( range_category, distinguished_object, hom, n );
+    
+    return InterpretMorphismFromDistinguishedObjectToHomomorphismStructureAsMorphism( cat, source, range, mor );
+    
+end,
+    CategoryGetters = @rec( range_category = RangeCategoryOfHomomorphismStructure ),
+    CategoryFilter = IsEquippedWithHomomorphismStructure );
+
+##
+AddDerivationToCAP( RandomMorphismWithFixedSourceAndRangeByInteger,
+      "RandomMorphismWithFixedSourceAndRangeByInteger using RandomMorphismByInteger in RangeCategoryOfHomomorphismStructure",
+      [ [ DistinguishedObjectOfHomomorphismStructure, 1 ],
+        [ HomomorphismStructureOnObjects, 1 ],
+        [ IsHomSetInhabited, 1, RangeCategoryOfHomomorphismStructure ],
+        [ RandomMorphismWithFixedSourceAndRangeByInteger, 1, RangeCategoryOfHomomorphismStructure ],
+        [ InterpretMorphismFromDistinguishedObjectToHomomorphismStructureAsMorphism, 1 ] ],
+      
+  function( cat, source, range, n )
+    local range_category, distinguished_object, hom, mor;
+    
+    range_category = RangeCategoryOfHomomorphismStructure( cat );
+    
+    distinguished_object = DistinguishedObjectOfHomomorphismStructure( cat );
+    
+    hom = HomomorphismStructureOnObjects( cat, source, range );
+    
+    if (@not IsHomSetInhabited( range_category, distinguished_object, hom ))
+      
+      Error( "ExternalHom of given objects is not inhabited" );
+      
+    end;
+    
+    mor = RandomMorphismWithFixedSourceAndRangeByInteger( range_category, distinguished_object, hom, n );
+    
+    return InterpretMorphismFromDistinguishedObjectToHomomorphismStructureAsMorphism( cat, source, range, mor );
+    
+end,
+    CategoryGetters = @rec( range_category = RangeCategoryOfHomomorphismStructure ),
+    CategoryFilter = IsEquippedWithHomomorphismStructure );
+
 ###########################
 ##
 ## In a finitely presented category
@@ -98,27 +464,6 @@ AddDerivationToCAP( SetOfGeneratingMorphismsOfCategory,
     
 end; CategoryGetters = @rec( cat = OppositeCategory ),
       CategoryFilter = HasOppositeCategory );
-
-##
-AddDerivationToCAP( SetOfGeneratingMorphismsOfCategory,
-        "SetOfGeneratingMorphismsOfCategory for a reinterpreted category",
-        [ [ SetOfGeneratingMorphismsOfCategory, 1, ModelingCategory ] ],
-        
-  function( cat )
-    local modeling_category, generating_morphisms;
-    
-    modeling_category = ModelingCategory( cat );
-    
-    generating_morphisms = SetOfGeneratingMorphismsOfCategory( modeling_category );
-    
-    return List( generating_morphisms, mor ->
-                 ReinterpretationOfMorphism( cat,
-                         ReinterpretationOfObject( cat, Source( mor ) ),
-                         mor,
-                         ReinterpretationOfObject( cat, Target( mor ) ) ) );
-    
-end; CategoryGetters = @rec( modeling_category = ModelingCategory ),
-      CategoryFilter = HasModelingCategory );
 
 ###########################
 ##

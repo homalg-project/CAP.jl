@@ -432,6 +432,23 @@ end );
 end );
 
 ##
+@InstallMethod( SetOfGeneratingMorphismsAsUnresolvableAttribute,
+        [ IsCapCategory ],
+        
+  SetOfGeneratingMorphismsOfCategory );
+
+##
+@InstallMethod( SetOfDefiningRelationsAsUnresolvableAttribute,
+        [ IsCapCategory ],
+        
+  SetOfDefiningRelationsOfCategory );
+
+##
+@InstallMethod( SetOfDefiningLinearRelationsAsUnresolvableAttribute,
+        [ IsCapCategory ],
+        
+  SetOfDefiningLinearRelationsOfLinearCategory );
+
 @InstallMethod( HomStructure,
                [ IsCapCategoryMorphism, IsCapCategoryMorphism ],
                
@@ -610,6 +627,30 @@ end );
     ExtendRangeOfHomomorphismStructureByFullEmbedding( C, RangeCategoryOfHomomorphismStructure( C ), object_function, morphism_function, object_function_inverse, morphism_function_inverse );
     
     C.range_category_of_hom_structure_already_extended_by_identity = true;
+    
+end );
+
+##
+@InstallMethod( SET_RANGE_CATEGORY_Of_HOMOMORPHISM_STRUCTURE,
+        "for two CAP categories",
+        [ IsCapCategory, IsCapCategory ],
+        
+  function( C, H )
+    
+    if (HasRangeCategoryOfHomomorphismStructure( C ))
+        Error( "the range category of the homomorphism structure is already set for the category `C`\n" );
+    end;
+    
+    SetRangeCategoryOfHomomorphismStructure( C, H );
+    SetIsEquippedWithHomomorphismStructure( C, true );
+    
+    ## be sure the above assignment succeeded:
+    @Assert( 0, IsIdenticalObj( H, RangeCategoryOfHomomorphismStructure( C ) ) );
+    
+    if (MissingOperationsForConstructivenessOfCategory( H, "IsCategoryWithDecidableLifts" ) == [ ])
+        SetIsCategoryWithDecidableLifts( C, true );
+        SetIsCategoryWithDecidableColifts( C, true );
+    end;
     
 end );
 

@@ -45,6 +45,39 @@ SetOfGeneratingMorphismsOfCategory = @rec(
   dual_operation = "SetOfGeneratingMorphismsOfCategory",
 ),
 
+SetOfDefiningRelationsOfCategory = @rec(
+  filter_list = [ "category" ],
+  return_type = "list_for_defining_relations",
+  dual_operation = "SetOfDefiningRelationsOfCategory",
+),
+
+SetOfDefiningLinearRelationsOfLinearCategory = @rec(
+  filter_list = [ "category" ],
+  return_type = "list_for_defining_linear_relations",
+  dual_operation = "SetOfDefiningLinearRelationsOfLinearCategory",
+),
+
+DecompositionOfMorphismInFinitelyGeneratedCategory = @rec(
+  filter_list = [ "category", "morphism" ],
+  input_arguments_names = [ "cat", "alpha" ],
+  return_type = "list_of_integers",
+  dual_operation = "DecompositionOfMorphismInFinitelyGeneratedCategory",
+  # the word consists of the 0-based positions of the generating morphisms;
+  # the i-th generating morphism of the opposite category is the opposite of the i-th generating morphism, and passing to the opposite category reverses the order of traversal
+  dual_postprocessor_func_string = "word -> Reversed( word )",
+  compatible_with_congruence_of_morphisms = false,
+),
+
+DecompositionOfMorphismInFinitelyGeneratedLinearCategory = @rec(
+  filter_list = [ "category", "morphism" ],
+  input_arguments_names = [ "cat", "alpha" ],
+  return_type = "list_of_elements_of_commutative_semiring_of_linear_structure_and_list_of_lists_of_integers",
+  dual_operation = "DecompositionOfMorphismInFinitelyGeneratedLinearCategory",
+  # see DecompositionOfMorphismInFinitelyGeneratedCategory
+  dual_postprocessor_func_string = "linear_combination -> PairGAP( linear_combination[1], List( linear_combination[2], word -> Reversed( word ) ) )",
+  compatible_with_congruence_of_morphisms = false,
+),
+
 LiftAlongMonomorphism = @rec(
   filter_list = [ "category", "morphism", "morphism" ],
   input_arguments_names = [ "cat", "iota", "tau" ],
@@ -2774,6 +2807,18 @@ IsInjective = @rec(
   filter_list = [ "category", "object" ],
   return_type = "bool",
   dual_operation = "IsProjective",
+),
+
+IsWeakTerminal = @rec(
+  filter_list = [ "category", "object" ],
+  return_type = "bool",
+  dual_operation = "IsWeakInitial",
+),
+
+IsWeakInitial = @rec(
+  filter_list = [ "category", "object" ],
+  return_type = "bool",
+  dual_operation = "IsWeakTerminal",
 ),
 
 IsTerminal = @rec(

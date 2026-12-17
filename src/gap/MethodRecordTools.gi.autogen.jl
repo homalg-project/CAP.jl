@@ -18,7 +18,11 @@
         "object_datum",
         "morphism_datum",
         "nonneg_integer_or_infinity",
+        "list_of_integers",
         "list_of_elements_of_commutative_semiring_of_linear_structure",
+        "list_for_defining_relations",
+        "list_for_defining_linear_relations",
+        "list_of_elements_of_commutative_semiring_of_linear_structure_and_list_of_lists_of_integers",
     ]
 #! @EndCode
 );

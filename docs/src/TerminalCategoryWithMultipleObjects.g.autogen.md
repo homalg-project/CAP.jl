@@ -216,4 +216,7 @@ julia> Coproduct( T, [ ] )
 julia> Coequalizer( T, z, [ ] )
 <An object in TerminalCategoryWithMultipleObjects( )>
 
+julia> Top = Opposite( T )
+Opposite( TerminalCategoryWithMultipleObjects( ) )
+
 ```

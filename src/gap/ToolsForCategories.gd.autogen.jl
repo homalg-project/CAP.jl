@@ -472,3 +472,9 @@
     return Iterated( args, (a, b) -> a && b );
 end );
 # =#
+
+#! @Description
+#! When applied on a filter <A>gap_filter</A>, then for any instance <C>C</C> of <A>gap_filter</A>
+#! <C>C.string</C> falls back to <C>"string" / C</C>.
+#! @Arguments gap_filter
+@DeclareGlobalFunction( "INSTALL_DOT_METHOD" );

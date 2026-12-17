@@ -78,7 +78,11 @@ end );
 #####################################
 
 @InstallGlobalFunction( "CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING", function ( string, args... )
-  local category, is_ring_element, ring, n;
+    local category, is_ring_element, ring, n, integer, list_of_integers;
+    
+    integer = @rec( filter = IsInt );
+    
+    list_of_integers = CapJitDataTypeOfListOf( integer );
     
     if (@not IsString( string ))
         
@@ -112,7 +116,7 @@ end );
         
     elseif (string == "integer")
         
-        return @rec( filter = IsInt );
+        return integer;
         
     elseif (string == "nonneg_integer_or_infinity")
         
@@ -136,7 +140,7 @@ end );
         
     elseif (string == "list_of_integers")
         
-        return CapJitDataTypeOfListOf( @rec( filter = IsInt ) );
+        return list_of_integers;
         
     elseif (string == "list_of_objects")
         
@@ -149,6 +153,19 @@ end );
     elseif (string == "list_of_lists_of_morphisms")
         
         return CapJitDataTypeOfListOf( CapJitDataTypeOfListOf( CapJitDataTypeOfMorphismOfCategory( category ) ) );
+        
+    elseif (string == "list_for_defining_relations")
+        
+        return CapJitDataTypeOfListOf( CapJitDataTypeOfNTupleOf( 4, integer, integer, list_of_integers, list_of_integers ) );
+        
+    elseif (string == "list_for_defining_linear_relations")
+        
+        return CapJitDataTypeOfListOf(
+                       CapJitDataTypeOfNTupleOf( 4,
+                               integer,
+                               integer,
+                               CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING( "list_of_elements_of_commutative_semiring_of_linear_structure", category ),
+                               CapJitDataTypeOfListOf( list_of_integers ) ) );
         
     elseif (string == "list_of_twocells")
         
@@ -235,6 +252,12 @@ end );
     elseif (string == "list_of_elements_of_commutative_semiring_of_linear_structure")
         
         return CapJitDataTypeOfListOf( CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING( "element_of_commutative_semiring_of_linear_structure", category ) );
+        
+    elseif (string == "list_of_elements_of_commutative_semiring_of_linear_structure_and_list_of_lists_of_integers")
+        
+        return CapJitDataTypeOfNTupleOf( 2,
+                       CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING( "list_of_elements_of_commutative_semiring_of_linear_structure", category ),
+                       CapJitDataTypeOfListOf( CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING( "list_of_integers" ) ) );
         
     elseif (string == "list_of_integers_and_list_of_morphisms")
         
@@ -2229,3 +2252,21 @@ end );
     return CallFuncList( ObjectifyWithAttributes, arg_list );
     
 end );
+
+#= comment for Julia
+##
+@InstallGlobalFunction( INSTALL_DOT_METHOD,
+  function ( category_filter )
+    
+    ##
+    InstallMethod( \.,
+            [ category_filter, IsPosInt ],
+      
+      function ( cat, string_as_int )
+        
+        return NameRNam( string_as_int ) / cat;
+        
+    end );
+    
+end );
+# =#
