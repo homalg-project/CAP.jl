@@ -1154,22 +1154,25 @@ end
 
 function PositionSublist(string::String, substring::String)
 	range = findfirst(substring, string)
-	isnothing(range) ? fail : range[1]
+	isnothing(range) ? fail : first(range)
 end
 
 function PositionSublist(string::String, substring::String, start::Union{Int, BigInt})
 	@assert start >= 0 "The integer passed to 'PositionSublist' must be non-negative"
+	isempty(substring) && return start + 1
 	index = PositionSublist(string[start+1:end], substring)
 	(index != fail) ? (start + index) : fail
 end
 
 function PositionSublist(list::Vector, sublist::Vector)
+	isempty(sublist) && return 1
 	index = findfirst(i -> StartsWith(list[i:end], sublist), 1:length(list))
 	isnothing(index) ? fail : index
 end
 
 function PositionSublist(list::Vector, sublist::Vector, start::Union{Int, BigInt})
 	@assert start >= 0 "The integer passed to 'PositionSublist' must be non-negative"
+	isempty(sublist) && return start + 1
 	index = PositionSublist(list[start+1:end], sublist)
 	(index != fail) ? (start + index) : fail
 end
